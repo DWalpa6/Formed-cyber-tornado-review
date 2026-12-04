@@ -1,11 +1,13 @@
 // Cyber Tornado service worker: offline support.
 // When you push a new version of the game, bump VERSION so students get the update.
-const VERSION = 'signal-tornado-v3';
+const VERSION = 'signal-tornado-v4';
 
 const CORE = [
   './',
   './index.html',
   './manifest.json',
+  './install.html',
+  './board.html',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
@@ -37,10 +39,10 @@ self.addEventListener('fetch', (e) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put('./index.html', copy));
+          caches.open(VERSION).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html')))
     );
     return;
   }

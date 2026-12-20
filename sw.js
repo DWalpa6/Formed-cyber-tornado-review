@@ -1,6 +1,6 @@
 // Cyber Tornado service worker: offline support.
 // When you push a new version of the game, bump VERSION so students get the update.
-const VERSION = 'signal-tornado-v6';
+const VERSION = 'signal-tornado-v7';
 
 const CORE = [
   './',

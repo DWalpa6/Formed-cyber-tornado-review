@@ -1,6 +1,6 @@
 // Cyber Tornado service worker: offline support.
 // When you push a new version of the game, bump VERSION so students get the update.
-const VERSION = 'signal-tornado-v8';
+const VERSION = 'signal-tornado-v9';
 
 const CORE = [
   './',
@@ -36,7 +36,8 @@ self.addEventListener('fetch', (e) => {
   // Pages: network first (fresh questions when online), cache fallback offline.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      // no-cache: always check GitHub for a newer page (GitHub Pages lets browsers reuse a page for 10 minutes otherwise)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copy));
